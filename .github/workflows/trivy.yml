@@ -28,4 +28,4 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: genzouw/ci-workflows/.github/workflows/trivy.yml@3c7b1c2dd1317aa798019e05ee1a8669ec0bcb7e # v1.5.84
+    uses: genzouw/ci-workflows/.github/workflows/trivy.yml@fc7d645b6ef44089236e83b820cef0f368c8986a # v1.5.89
