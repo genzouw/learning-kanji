@@ -5,7 +5,8 @@ export const questions = [
   },
   {
     question: 'いち',
-    answer: '一'
+    answer: '一',
+    otherReadings: ['ひと']
   },
   {
     question: 'に',
@@ -61,7 +62,8 @@ export const questions = [
   },
   {
     question: 'やま',
-    answer: '山'
+    answer: '山',
+    otherReadings: ['さん']
   },
   {
     question: 'こ',
@@ -69,7 +71,8 @@ export const questions = [
   },
   {
     question: 'おんな',
-    answer: '女'
+    answer: '女',
+    otherReadings: ['め']
   },
   {
     question: 'ちいさい',
@@ -89,7 +92,8 @@ export const questions = [
   },
   {
     question: 'かわ',
-    answer: '川'
+    answer: '川',
+    otherReadings: ['せん']
   },
   {
     question: 'おおきい',
@@ -117,7 +121,8 @@ export const questions = [
   },
   {
     question: 'て',
-    answer: '手'
+    answer: '手',
+    otherReadings: ['た']
   },
   {
     question: 'みず',
@@ -125,11 +130,13 @@ export const questions = [
   },
   {
     question: 'なか',
-    answer: '中'
+    answer: '中',
+    otherReadings: ['じゅう']
   },
   {
     question: 'てん',
-    answer: '天'
+    answer: '天',
+    otherReadings: ['あめ']
   },
   {
     question: 'ひ',
@@ -141,7 +148,8 @@ export const questions = [
   },
   {
     question: 'き',
-    answer: '木'
+    answer: '木',
+    otherReadings: ['こ']
   },
   {
     question: 'ろく',
@@ -149,7 +157,8 @@ export const questions = [
   },
   {
     question: 'みぎ',
-    answer: '右'
+    answer: '右',
+    otherReadings: ['ゆう']
   },
   {
     question: 'たま',
@@ -213,11 +222,13 @@ export const questions = [
   },
   {
     question: 'みみ',
-    answer: '耳'
+    answer: '耳',
+    otherReadings: ['じ']
   },
   {
     question: 'さき',
-    answer: '先'
+    answer: '先',
+    otherReadings: ['せん']
   },
   {
     question: 'はやい',
@@ -328,4 +339,19 @@ export function normalizeCountOfQuestions (value) {
     return null
   }
   return Math.min(Math.max(count, 1), questions.length)
+}
+
+// 誤答に問題文の読みを持つ漢字が並ぶと、読みとしては正しい選択肢が不正解になるため除く。
+// otherReadings には、常用漢字表の音訓のうち、ほかの問題の question と重なるものを持たせる
+export function buildChoices (target, questionList, shuffle) {
+  const dummies = questionList
+    .filter(
+      v =>
+        v.question !== target.question &&
+        v.answer !== target.answer &&
+        !(v.otherReadings || []).includes(target.question)
+    )
+    .map(v => v.answer)
+
+  return shuffle([target.answer].concat(shuffle(dummies).slice(0, 3)))
 }
