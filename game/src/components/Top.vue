@@ -28,13 +28,23 @@
           min="1"
           name="countOfQuestions"
           v-model="countOfQuestions"
-          max="100"
+          :max="maxCountOfQuestions"
           class="form-control form-control-lg"
-          v-validate="'required|numeric|min:1|max:100'"
+          v-validate="
+            `required|numeric|min_value:1|max_value:${maxCountOfQuestions}`
+          "
           data-vv-as="もんだいのかず"
           style="width: 5em"
         />
         <label class="col-form-label col-form-label-lg">もん</label>
+      </div>
+    </div>
+
+    <div class="row justify-content-center" v-if="errors.has('countOfQuestions')">
+      <div class="col-auto">
+        <p class="text-danger">
+          もんだいのかずは、1 から {{ maxCountOfQuestions }} までの すうじを いれてね
+        </p>
       </div>
     </div>
 
@@ -70,9 +80,12 @@
 </template>
 
 <script>
+import { questions } from '@/questions'
+
 export default {
   data () {
     return {
+      maxCountOfQuestions: questions.length,
       selectedMapOption: 'あり',
       myOption: {
         size: { height: 2.5 },
