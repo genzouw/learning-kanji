@@ -329,3 +329,14 @@ export function normalizeCountOfQuestions (value) {
   }
   return Math.min(Math.max(count, 1), questions.length)
 }
+
+// 誤答に正解と同じ読みの漢字が並ぶと、読みとしては正しい選択肢が不正解になるため除く
+export function buildChoices (target, questionList, shuffle) {
+  const dummies = questionList
+    .filter(
+      v => v.question !== target.question && v.answer !== target.answer
+    )
+    .map(v => v.answer)
+
+  return shuffle([target.answer].concat(shuffle(dummies).slice(0, 3)))
+}

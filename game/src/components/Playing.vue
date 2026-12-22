@@ -76,7 +76,11 @@
 
 <script>
 import _ from 'underscore'
-import { questions, normalizeCountOfQuestions } from '@/questions'
+import {
+  questions,
+  normalizeCountOfQuestions,
+  buildChoices
+} from '@/questions'
 
 export default {
   data () {
@@ -154,23 +158,11 @@ export default {
     },
     loadQuestion () {
       this.questionData = this.questionList[this.currentQuestionIndex]
-      let dummies = _.shuffle(
-        _.filter(
-          _.map(this.questionList, (v, k) => {
-            return v.answer
-          }),
-          v => {
-            return v !== this.questionData.answer
-          }
-        )
+      this.questionData.choices = buildChoices(
+        this.questionData,
+        this.questionList,
+        _.shuffle
       )
-      this.questionData.choices = [
-        this.questionData.answer,
-        dummies[0],
-        dummies[1],
-        dummies[2]
-      ]
-      this.questionData.choices = _.shuffle(this.questionData.choices)
       this.thinking = true
       this.choice = null
 
